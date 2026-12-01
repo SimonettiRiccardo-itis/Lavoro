@@ -1,5 +1,5 @@
 var xhr = new XMLHttpRequest();
-xhr.open("GET", "dati_2.json", true);
+xhr.open("GET", "dati.json", true);
 
 xhr.onload = function () {
   if (xhr.status === 200 || xhr.status === 0) {
