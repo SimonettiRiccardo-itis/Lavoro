@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prodotti>
+  <prodotto>
+    <codice>N01</codice>
+    <nome>Smartphone Galaxy A55</nome>
+    <categoria>Smartphone</categoria>
+    <prezzo>399.00</prezzo>
+    <unita>pz</unita>
+    <icona>📱</icona>
+    <descrizione>Display 6.6", 128 GB, 5G.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N02</codice>
+    <nome>Smartphone iPhone 15</nome>
+    <categoria>Smartphone</categoria>
+    <prezzo>879.00</prezzo>
+    <unita>pz</unita>
+    <icona>📱</icona>
+    <descrizione>128 GB, fotocamera da 48 MP.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N03</codice>
+    <nome>Laptop ThinkPad E14</nome>
+    <categoria>Laptop</categoria>
+    <prezzo>749.00</prezzo>
+    <unita>pz</unita>
+    <icona>💻</icona>
+    <descrizione>Intel Core i5, 16 GB RAM, SSD 512 GB.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N04</codice>
+    <nome>Laptop MacBook Air 13</nome>
+    <categoria>Laptop</categoria>
+    <prezzo>1199.00</prezzo>
+    <unita>pz</unita>
+    <icona>💻</icona>
+    <descrizione>Chip M3, 8 GB RAM, SSD 256 GB.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N05</codice>
+    <nome>Scooter Honda SH 125</nome>
+    <categoria>Motocicli</categoria>
+    <prezzo>3990.00</prezzo>
+    <unita>pz</unita>
+    <icona>🛵</icona>
+    <descrizione>125 cc, Euro 5, colore bianco.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N06</codice>
+    <nome>Moto Yamaha MT-07</nome>
+    <categoria>Motocicli</categoria>
+    <prezzo>7899.00</prezzo>
+    <unita>pz</unita>
+    <icona>🏍️</icona>
+    <descrizione>689 cc, 73 CV.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N07</codice>
+    <nome>Fiat Panda Hybrid</nome>
+    <categoria>Autoveicoli</categoria>
+    <prezzo>15900.00</prezzo>
+    <unita>pz</unita>
+    <icona>🚗</icona>
+    <descrizione>1.0 ibrida, 5 porte.</descrizione>
+  </prodotto>
+  <prodotto>
+    <codice>N08</codice>
+    <nome>Volkswagen Golf</nome>
+    <categoria>Autoveicoli</categoria>
+    <prezzo>27500.00</prezzo>
+    <unita>pz</unita>
+    <icona>🚙</icona>
+    <descrizione>1.5 TSI, cambio manuale.</descrizione>
+  </prodotto>
+</prodotti>

@@ -1,0 +1,74 @@
+[
+  {
+    "codice": "F01",
+    "nome": "Pomodori ramati",
+    "categoria": "Verdure",
+    "prezzo": 2.49,
+    "unita": "kg",
+    "icona": "🍅",
+    "descrizione": "Pomodori italiani, ideali per insalate e sughi."
+  },
+  {
+    "codice": "F02",
+    "nome": "Zucchine",
+    "categoria": "Verdure",
+    "prezzo": 1.99,
+    "unita": "kg",
+    "icona": "🥒",
+    "descrizione": "Zucchine fresche di stagione."
+  },
+  {
+    "codice": "F03",
+    "nome": "Carote",
+    "categoria": "Verdure",
+    "prezzo": 1.29,
+    "unita": "kg",
+    "icona": "🥕",
+    "descrizione": "Carote dolci e croccanti."
+  },
+  {
+    "codice": "F04",
+    "nome": "Mele Golden",
+    "categoria": "Frutta",
+    "prezzo": 1.89,
+    "unita": "kg",
+    "icona": "🍎",
+    "descrizione": "Mele del Trentino."
+  },
+  {
+    "codice": "F05",
+    "nome": "Quarto anteriore di manzo",
+    "categoria": "Carne",
+    "prezzo": 89.90,
+    "unita": "pz",
+    "icona": "🥩",
+    "descrizione": "Circa 10 kg, ideale per macellerie e ristoranti."
+  },
+  {
+    "codice": "F06",
+    "nome": "Petto di pollo",
+    "categoria": "Carne",
+    "prezzo": 9.50,
+    "unita": "kg",
+    "icona": "🍗",
+    "descrizione": "Pollo italiano allevato a terra."
+  },
+  {
+    "codice": "F07",
+    "nome": "Pane casereccio",
+    "categoria": "Panetteria",
+    "prezzo": 3.20,
+    "unita": "kg",
+    "icona": "🍞",
+    "descrizione": "Pane cotto a legna."
+  },
+  {
+    "codice": "F08",
+    "nome": "Formaggio stagionato",
+    "categoria": "Latticini",
+    "prezzo": 18.90,
+    "unita": "kg",
+    "icona": "🧀",
+    "descrizione": "Stagionatura 24 mesi."
+  }
+]
