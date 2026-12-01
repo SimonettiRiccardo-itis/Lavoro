@@ -1,12 +1,332 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <title>Tabella dati</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Repository GitHub Esercizi</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #121212;
+    color: #eee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    padding: 50px 20px 35px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1a1a 0%, #121212 100%);
+    border-bottom: 2px solid #ff4757;
+  }
+  h1 {
+    font-size: 2.6em;
+    margin: 0 0 10px;
+    color: #ff6b81;
+    letter-spacing: 1px;
+  }
+  header p {
+    color: #aaa;
+    font-size: 1.05em;
+    margin: 0;
+  }
+  #repo-status {
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #2ed573;
+    background: rgba(46, 213, 115, 0.1);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(46, 213, 115, 0.3);
+  }
+  main {
+    flex: 1;
+    max-width: 1150px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .section-title {
+    color: #ff6b81;
+    font-size: 1.3em;
+    margin: 30px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2c2c2c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4757;
+    box-shadow: 0 10px 20px rgba(255, 71, 87, 0.2);
+  }
+  .card-tag {
+    display: inline-block;
+    background-color: rgba(255, 71, 87, 0.15);
+    color: #ff6b81;
+    font-size: 0.78em;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+  .card-tag.auto {
+    background-color: rgba(30, 144, 255, 0.15);
+    color: #70a1ff;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.3em;
+    color: #fff;
+    word-break: break-word;
+  }
+  .card p {
+    margin: 0 0 18px;
+    color: #bbb;
+    font-size: 0.92em;
+    line-height: 1.45;
+    flex: 1;
+  }
+  .card-footer {
+    color: #ff4757;
+    font-weight: bold;
+    font-size: 0.92em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card:hover .card-footer {
+    color: #ff6b81;
+  }
+  .config-box {
+    background-color: #1a1a1a;
+    border: 1px dashed #555;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: none;
+  }
+  .config-box input {
+    background: #121212;
+    border: 1px solid #444;
+    color: #eee;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-right: 8px;
+    margin-top: 8px;
+  }
+  .config-box button {
+    background: #ff4757;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9em;
+    border-top: 1px solid #222;
+  }
+</style>
 </head>
 <body>
-  <h1>Tabella dati</h1>
-  <div id="tabella"></div>
-  <script src="script.js"></script>
+
+<header>
+  <h1>Repository Esercizi TPS / JS</h1>
+  <p>Accesso completo a tutti i progetti caricati nella repository GitHub</p>
+  <div id="repo-status">Rilevamento automatico dei file GitHub in corso...</div>
+</header>
+
+<main>
+  <!-- Box di fallback nel caso venga aperto in locale (file://) invece che da GitHub Pages -->
+  <div id="local-config" class="config-box">
+    <strong>Apertura in locale rilevata:</strong> Inserisci il tuo username GitHub e il nome della repository per caricare automaticamente tutti gli altri file presenti online:
+    <div>
+      <input type="text" id="gh-user" placeholder="Username GitHub (es. mario-rossi)">
+      <input type="text" id="gh-repo" placeholder="Nome Repository (es. esercizi-tps)">
+      <button onclick="caricaDaInput()">Carica tutti i file</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Tutti i Progetti della Repository</span>
+    <span id="file-count" style="font-size: 0.85em; color: #aaa;"></span>
+  </div>
+
+  <div class="grid-container" id="projects-grid">
+    <!-- I file vengono popolati automaticamente via JavaScript -->
+  </div>
+</main>
+
+<footer>
+  Dashboard Dinamica GitHub Pages &bull; Rilevamento automatico file HTML
+</footer>
+
+<script>
+// Descrizioni personalizzate per i file noti (inclusi quelli citati come dati, anagraficanuova, ecc.)
+const descrizioniNote = {
+  "array.html": {
+    titolo: "Numeri Casuali (Array)",
+    tag: "Array & Math",
+    desc: "Generazione di 100 numeri casuali con calcolo di media, massimo, minimo e filtraggio > 50."
+  },
+  "anagraficautente.html": {
+    titolo: "Anagrafica Utente",
+    tag: "Form & DOM",
+    desc: "Modulo completo di inserimento dati personali con calcolo automatico di età e generazione."
+  },
+  "anagraficautenteseconda.html": {
+    titolo: "Anagrafica Utente 2",
+    tag: "Form & Layout",
+    desc: "Seconda versione strutturata a sezioni del form anagrafico e gestione selezioni."
+  },
+  "anagraficautenteterza.html": {
+    titolo: "Anagrafica Terza",
+    tag: "Oggetti JS",
+    desc: "Raccolta e manipolazione dei dati utente incapsulati in un oggetto JavaScript."
+  },
+  "anagraficanuova.html": {
+    titolo: "Anagrafica Nuova",
+    tag: "Form & Input",
+    desc: "Esercizio precedente dedicato alla raccolta e gestione dei dati anagrafici."
+  },
+  "dati.html": {
+    titolo: "Gestione Dati",
+    tag: "Strutture Dati",
+    desc: "Esercizio base sulla lettura, elaborazione e visualizzazione dei dati."
+  }
+};
+
+// Elenco di fallback se aperto offline senza connessione alle API GitHub
+const fallbackFiles = [
+  "dati.html",
+  "anagraficanuova.html",
+  "array.html",
+  "anagraficautente.html",
+  "anagraficautenteseconda.html",
+  "anagraficautenteterza.html"
+];
+
+function formattaNome(filename) {
+  if (descrizioniNote[filename]) return descrizioniNote[filename].titolo;
+  return filename
+    .replace(".html", "")
+    .replace(/[-_]/g, " ")
+    .replace(/\w/g, l => l.toUpperCase());
+}
+
+function renderCards(fileList, isLiveGitHub) {
+  const grid = document.getElementById("projects-grid");
+  const countEl = document.getElementById("file-count");
+  grid.innerHTML = "";
+
+  // Filtra solo i file .html escludendo index.html stesso
+  const htmlFiles = fileList.filter(f => f.toLowerCase().endsWith(".html") && f.toLowerCase() !== "index.html");
+  countEl.textContent = htmlFiles.length + " progetti trovati";
+
+  htmlFiles.forEach(file => {
+    const info = descrizioniNote[file] || {
+      titolo: formattaNome(file),
+      tag: isLiveGitHub ? "Repository GitHub" : "Progetto HTML",
+      desc: "Progetto presente nella repository (" + file + "). Clicca per aprirlo nel browser."
+    };
+
+    const card = document.createElement("a");
+    card.href = file;
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        <span class="card-tag ${descrizioniNote[file] ? '' : 'auto'}">${info.tag}</span>
+        <h2>${info.titolo}</h2>
+        <p>${info.desc}</p>
+      </div>
+      <div class="card-footer">Apri ${file} &rarr;</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function fetchRepoFiles(owner, repo) {
+  const statusEl = document.getElementById("repo-status");
+  try {
+    // Interroga le API pubbliche di GitHub per ottenere l'intero albero dei file della repository
+    const repoInfoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+    if (!repoInfoRes.ok) throw new Error("Repository non trovata o privata");
+    const repoInfo = await repoInfoRes.json();
+    const defaultBranch = repoInfo.default_branch || "main";
+
+    const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${defaultBranch}?recursive=1`);
+    if (!treeRes.ok) throw new Error("Impossibile leggere i file");
+    const treeData = await treeRes.json();
+
+    // Estrae tutti i file .html (anche in eventuali sottocartelle!)
+    const allHtmlPaths = treeData.tree
+      .filter(item => item.type === "blob" && item.path.toLowerCase().endsWith(".html"))
+      .map(item => item.path);
+
+    statusEl.textContent = `Sincronizzato con GitHub (${owner}/${repo})`;
+    renderCards(allHtmlPaths, true);
+  } catch (err) {
+    statusEl.style.color = "#ffa502";
+    statusEl.style.borderColor = "rgba(255, 165, 2, 0.3)";
+    statusEl.textContent = "Modalità elenco base (carica su GitHub Pages per scansione automatica totale)";
+    renderCards(fallbackFiles, false);
+  }
+}
+
+function caricaDaInput() {
+  const u = document.getElementById("gh-user").value.trim();
+  const r = document.getElementById("gh-repo").value.trim();
+  if (u && r) fetchRepoFiles(u, r);
+}
+
+// Rilevamento automatico da URL GitHub Pages (es. https://username.github.io/nome-repo/)
+window.addEventListener("DOMContentLoaded", () => {
+  const host = window.location.hostname;
+  const pathParts = window.location.pathname.split("/").filter(Boolean);
+
+  if (host.endsWith(".github.io")) {
+    const owner = host.split(".")[0];
+    const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+    fetchRepoFiles(owner, repo);
+  } else {
+    // Se aperto in locale sul PC
+    document.getElementById("local-config").style.display = "block";
+    document.getElementById("repo-status").style.color = "#ffa502";
+    document.getElementById("repo-status").textContent = "Anteprima locale (su GitHub Pages rileverà tutto in automatico)";
+    renderCards(fallbackFiles, false);
+  }
+});
+</script>
+
 </body>
 </html>
